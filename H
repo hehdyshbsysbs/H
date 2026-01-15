@@ -1,0 +1,61 @@
+using IPA;
+using UnityEngine;
+using System.Collections.Generic;
+
+namespace AutoPlayQMod
+{
+    [Plugin(RuntimeOptions.SingleStartInit)]
+    public class AutoPlayPlugin
+    {
+        private static GameObject autoPlayObject;
+
+        [Init]
+        public void Init(IPA.Logging.Logger logger)
+        {
+            // Initialization code here
+        }
+
+        [OnStart]
+        public void OnApplicationStart()
+        {
+            autoPlayObject = new GameObject("AutoPlayObject");
+            autoPlayObject.AddComponent<AutoPlay>();
+            GameObject.DontDestroyOnLoad(autoPlayObject);
+        }
+    }
+
+    public class AutoPlay : MonoBehaviour
+    {
+        void Update()
+        {
+            foreach (var note in GetUpcomingNotes())
+            {
+                if (ShouldHitNote(note))
+                {
+                    SimulateHit(note);
+                }
+            }
+        }
+
+        private IEnumerable<Note> GetUpcomingNotes()
+        {
+            // You'll need to access the game's note data here
+            // This is pseudocode; replace with actual API calls
+            yield break;
+        }
+
+        private bool ShouldHitNote(Note note)
+        {
+            return true;
+        }
+
+        private void SimulateHit(Note note)
+        {
+            var noteController = note.GetComponent<NoteController>();
+            if (noteController != null)
+            {
+                noteController.Hit();
+            }
+        }
+    }
+}
